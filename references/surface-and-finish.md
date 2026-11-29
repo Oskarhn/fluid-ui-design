@@ -27,6 +27,7 @@ If you use a [behavioral pattern](behavioral-design.md), check the decision or a
 
 1. Choose one primary visitor action and one likely failure or edge case. Pick cases that the surface can actually reach. For a form this can be long input and a failed submit; for a gallery it can be a missing image and keyboard selection.
 2. Run the current build and capture the actual route, not just a source shell. Test normal and narrow layout, plus an affected keyboard and touch path. Check long or localized copy, and loading, empty, error, retry or reduced-motion behavior when any of them apply. Check iOS and Android in the relevant emulator or device when building a native surface.
+   - For an app flow with a finish, complete the main task and inspect the first screen that follows. Verify that it shows the confirmed result before home or an optional request. Check that the person can continue or dismiss, and that they can reopen any milestone from history.
 3. For a web build, produce a fresh measurement report and screenshots with the [browser inspector](../scripts/inspect.mjs).
 
 ```bash

@@ -151,6 +151,9 @@ in 8 to 12 lines:
   on what device;
 - **the jobs**: what they do next from here (approve, reply, pay, ship, invite), and which job comes
   up most;
+- **the finish**: what the person should see after completing the main job. Use the
+  [completion and milestone pattern](behavioral-design.md#task-completion-and-milestones) to plan the
+  result screen and the next action;
 - **the product's own things**: its name and mark, the workspace or account it is scoped to, the people
   in it (two partners, a team of six, the club's members), and the objects people recognise by sight
   (product photographs in a shop, cover art in a media tool, a map of the route). These are what make
