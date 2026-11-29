@@ -1,6 +1,16 @@
 # Behavioral design by product task
 
-Use this reference when a brief calls for a buying decision, product setup, a recurring goal, or discovery. Start with the user's task and the part they struggle with. Pick a pattern that helps at that point. Research on these effects can inform a design hypothesis. Check the result in the actual product before claiming an improvement.
+Use this reference when a brief calls for a buying decision, product setup, a recurring goal, task completion, or discovery. Start with the user's task and the part they struggle with. Pick a pattern that helps at that point. Research on these effects can inform a design hypothesis. Check the result in the actual product before claiming an improvement.
+
+## Task completion and milestones
+
+The peak-end rule gives extra weight to an experience's most intense moment and its ending when people look back. In app design, use it as a reason to give the completed task a clear ending and test that ending with users. [Kahneman and colleagues' original experiment](https://doi.org/10.1111/j.1467-9280.1993.tb00589.x).
+
+1. **Show the result before returning home.** End a main task with a screen that names what the person completed and shows the result, progress earned, or artifact they can open. Give them an explicit next action such as “Next lesson”, “View report”, or “Done”. A pending, failed, or cancelled task keeps its actual state.
+2. **Give a meaningful milestone its own screen.** A finished course, a 30-day streak, or a distance goal deserves a stable result screen that explains the achievement and can be reopened from the relevant history. Use recorded activity and the actual threshold. Keep the result visible until the person chooses to leave. Routine actions such as autosave can use inline confirmation.
+3. **Place optional requests after the result.** If the flow includes a rating, tip, donation, or upgrade, let the person see the result first and offer a clear way to skip the request. For a purchase, show the price and terms before payment and show the confirmed order or receipt afterward.
+
+For a completed lesson, show the lesson title and what changed in the learner's progress before offering the next lesson. When the final lesson completes the course, give the course completion its own screen.
 
 ## Product pages, pricing, and checkout
 
