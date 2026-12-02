@@ -6,3 +6,5 @@ node_modules/
 __pycache__/
 *.pyc
 /blueprints/reference-components/private-reference/
+/vendor/design-skills/private-upstream/
+/media/private-hero-references/

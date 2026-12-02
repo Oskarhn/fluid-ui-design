@@ -1,0 +1,65 @@
+[
+  {
+    "name": "gsap",
+    "repository": "greensock/gsap-skills",
+    "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "scope": "all skill directories",
+    "license": "MIT",
+    "path": "gsap",
+    "files": 9
+  },
+  {
+    "name": "three-skill",
+    "repository": "CloudAI-X/threejs-skills",
+    "revision": "0e181866f095b5f06d005133876e926515390d95",
+    "scope": "all skill directories",
+    "license": "MIT",
+    "path": "three-skill",
+    "files": 13
+  },
+  {
+    "name": "shadcn",
+    "repository": "shadcn-ui/ui",
+    "revision": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+    "scope": "official skill and 64 official Radix registry source files",
+    "license": "MIT",
+    "path": "shadcn",
+    "files": 85
+  },
+  {
+    "name": "vercel",
+    "repository": "vercel-labs/agent-skills",
+    "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "scope": "web-design-guidelines, composition-patterns, react-best-practices, react-native-skills, react-view-transitions",
+    "license": "MIT (declared in upstream README)",
+    "path": "vercel",
+    "files": 143
+  },
+  {
+    "name": "taste",
+    "repository": "Leonxlnx/taste-skill",
+    "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "scope": "entry point and selected direction, composition, motion and finish notes",
+    "license": "MIT",
+    "path": "taste",
+    "files": 13
+  },
+  {
+    "name": "impeccable",
+    "repository": "pbakaus/impeccable",
+    "revision": "4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
+    "scope": "canonical source entry and selected context, critique, hardening and polish references",
+    "license": "Apache-2.0",
+    "path": "impeccable",
+    "files": 15
+  },
+  {
+    "name": "figma",
+    "repository": "figma/mcp-server-guide",
+    "revision": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+    "scope": "figma-design-to-code, figma-use, figma-generate-design, figma-generate-library, figma-code-connect, figma-3d-transforms, figma-implement-motion, figma-use-motion, figma-code-workflows",
+    "license": "No redistribution notice verified",
+    "path": "private-upstream/figma",
+    "files": 53
+  }
+]
