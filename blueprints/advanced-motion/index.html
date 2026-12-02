@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced motion workbench · Fluid UI Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./workbench.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../reference-components/index.html">Reference library</a>
+      <h1>Advanced motion</h1>
+      <nav aria-label="Motion studies">
+        <button type="button" data-study="liquid" aria-pressed="true">Liquid reveal</button>
+        <button type="button" data-study="momentum" aria-pressed="false">Object momentum</button>
+        <button type="button" data-study="genie" aria-pressed="false">Genie scroll</button>
+        <button type="button" data-study="mask" aria-pressed="false">Click-path reveal</button>
+        <button type="button" data-study="cylinder" aria-pressed="false">Cylinder carousel</button>
+        <button type="button" data-study="build" aria-pressed="false">Cursor build</button>
+      </nav>
+    </header>
+    <section aria-labelledby="study-title">
+      <div class="study-head">
+        <div>
+          <h2 id="study-title">Liquid reveal</h2>
+          <p id="instruction">Move across the water to reveal the second image.</p>
+        </div>
+        <div id="controls"></div>
+      </div>
+      <div id="stage" class="stage">
+        <img id="poster" alt="Water study" src="../../media/preview-loops/water.jpg">
+        <canvas id="canvas" aria-hidden="true" hidden></canvas>
+        <div id="visual" aria-hidden="true" hidden></div>
+        <div id="scroller" tabindex="0" role="region" aria-label="Scroll the study" hidden><div></div></div>
+      </div>
+      <p id="status" role="status">Water image</p>
+    </section>
+    <footer><a href="../../references/advanced-motion.md">Implementation recipes</a></footer>
+  </main>
+</body>
+</html>

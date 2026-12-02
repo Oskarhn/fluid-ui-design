@@ -29,6 +29,8 @@ Start with the action and the information that changes. Record the states the us
 
 For a sequence you can reverse or scrub, a physical control, or a layout transition with retained elements, check the [Anime.js guide](animejs.md). It maps the measured states and inputs to the right module and includes an offline workbench. Keep one owner for each animated property when adapting an existing component.
 
+For cinematic scroll, layered reveals, particle scattering or an input-driven 3D scene, pick a mechanism from [advanced motion](advanced-motion.md). Start from the resting view and choose the least complex implementation that preserves the required behavior.
+
 ## Work from examples
 
 [Field Signal](../blueprints/field-signal/index.html) combines a tactile dial, a continuous signal with a rounded numeric readout, a waveform morph, and a sweep with a held pause. Open the example in a browser or read [its source](../blueprints/field-signal/scope.js) for the input and drawing loop.
