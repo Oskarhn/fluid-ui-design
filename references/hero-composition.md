@@ -34,6 +34,20 @@ Choose a shape that belongs to the subject, such as an aperture, a housing or pa
 
 Write down what the visitor sees first, which subject must survive the phone crop, and where the primary action sits in the reading order. Render the rest state on desktop and at 390 px and 320 px. Verify action labels, focus, media fallback and text contrast across relevant video frames. Use a responsive still for the main subject when video or scripting is unavailable, and check loading with the [web performance workflow](web-performance.md).
 
+## Three supplied hero references
+
+The screenshots are credited on-screen to `@creative_vaani`. Read the hero frame for composition. The outer numbering, phone status bar and share sheet belong to the presentation.
+
+The supplied stills are available in the local installation under `media/private-hero-references/` as `winzy-egypt.png`, `shipx-travel.png`, and `veluno-watch.png`.
+
+| Reference | Composition to use | What to check |
+| --- | --- | --- |
+| Winzy / Egypt | Let a large landscape carry the first viewport. Place a short place name behind the foreground silhouette, with the action and useful details on a stable lower rail. Put an optional next-location preview at the edge of the composition. | Separate the subject once so the foreground and background crops agree at every width. Keep the live title and action readable across the image. Include trust figures only when the project can substantiate them. On a phone, preserve the silhouette and move the secondary preview below the action if space is tight. |
+| ShipX slide / dark travel hero | Place a readable pitch and one action above a wide scene. Use a small linked preview on the opposite side to make the next experience tangible. Give the primary action higher contrast than the preview. | Use a still fallback and reserve contrast behind the text. Name what the preview opens. If a circular control is part of the concept, give it a clear action and a readable label. Keep the same hierarchy when stacked. |
+| Veluno / watch product hero | Set the pitch and shop action in a clear column. Make the large product photograph the decision image, then use a smaller detail crop to show a distinct material or feature. A shaped inner edge can frame the photograph around the controls. | Keep price, title and actions outside the decorative clip. Show the entire important part of the product on a narrow screen. If thumbnails or progress indicators change the product image, make the selected state explicit and keep the figure and caption in sync. |
+
+The references are stills. Choose any motion from the product's interaction and verify where the subject, text and focus sit in the settled composition.
+
 ### Source observations
 
 The supplied clip is credited on-screen to `@marcelodesignx`. It pairs layout sketches with visual examples. Approximate times below are offsets in the clip and describe the visible composition. The implementation choices above are adaptations.
