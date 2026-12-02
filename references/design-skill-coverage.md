@@ -2,6 +2,19 @@
 
 Fluid UI Design combines a portable core with optional specialist lookups. Use the receiving project's brief and platform to select the reference that resolves the current design decision.
 
+## How the sources work together
+
+| Stage | Guide | What to do |
+| --- | --- | --- |
+| Choose a direction | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Inventory the subject's own objects, data, imagery, and constraints. Use the built-in draw to pick a page or app direction when the design is open. Carry one idea into the composition, typography, and imagery. Use the project's existing direction for focused refinements. |
+| Finish the surface | [Impeccable](https://github.com/pbakaus/impeccable) | Read the real product and design context. Inspect the rendered primary action, then correct the most visible hierarchy, content, interaction, and responsive problems. See [surface and finish](surface-and-finish.md). |
+| Build and review web UI | [Vercel](https://vercel.com/docs/agent-resources/skills) | Apply its interface checks to focus, keyboard access, forms, scroll and image loading. Consult the React, composition, or native rules only for that project's stack. |
+| Implement components | [shadcn/ui](https://ui.shadcn.com/docs/skills) | Inspect `components.json`, the project's base library, aliases, installed parts and tokens. Prefer a composable primitive and review a registry item's dependencies, file additions and diffs before applying it. Use its focus and dismiss behavior in the receiving layout. |
+| Transfer design and code | [Figma](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP) | Read the selected frame, screenshot, variables and component context. Map design roles and variants to existing components, then compare the rendered result with the frame at matching bounds. Route design generation, library work and motion to their own workflows. |
+| Build advanced motion | [GSAP](https://github.com/greensock/gsap-skills) and [Three.js](https://threejs.org/manual/) | Use GSAP for coordinated timelines, scroll progress and interruption. Use Three.js when camera, depth, materials or particle buffers matter. Give the effect one owner and make the resting content usable at reduced motion. |
+
+The [pinned source pack](../vendor/design-skills/README.md) provides the upstream files and notices. The first two stages establish the page or app's design. The remaining lookups support the implementation and review decisions that arise from it.
+
 ## What is integrated
 
 | Source | Coverage and use |

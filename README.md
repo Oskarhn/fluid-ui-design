@@ -103,6 +103,8 @@ For interactive controls, [motion composition](references/motion-composition.md)
 
 [Component sources](blueprints/component-sources/index.html) searches Uiverse, ForgeUI and Uilora by category and framework. Browse the [source selection guide](references/component-sourcing.md) for licensing, imports and testing.
 
+[Advanced motion](references/advanced-motion.md) maps immersive scroll, cursor, mask and 3D effects to their input and resting state. Try six interactive studies in the [workbench](blueprints/advanced-motion/index.html). See [design skill coverage](references/design-skill-coverage.md) for the roles of Taste, Impeccable and the pinned implementation guides.
+
 [Pinned motion-library sources](vendor/motion-sources/README.md) gives local lookup paths, integration guidance and upstream revisions for Anime.js, GSAP, Lenis and React Bits. The [Anime.js guide](references/animejs.md) and [workbench](blueprints/animejs/index.html) cover custom timelines, SVG drawing, drag, layout, scroll, text and pointer-driven animation.
 
 [Mobile interfaces](references/mobile-platforms.md) distinguishes responsive web from native SwiftUI. The [four-style control study](blueprints/mobile/control-styles.html) shares one dial across three input paths. [Public-preview recipes](references/public-preview-recipes.md) link to four original background videos and their source.
