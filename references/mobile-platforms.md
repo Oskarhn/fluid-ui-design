@@ -4,11 +4,11 @@ Choose the platform first. Reuse the interaction intent across platforms. Use th
 
 | Surface | References and starting point | Verify |
 | --- | --- | --- |
-| Mobile web or PWA | Existing HTML/CSS stack, native controls, Apple Design for direct manipulation, and [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Narrow and short viewports, safe areas, touch, keyboard, visible focus, larger text and reduced motion |
-| iPhone or iPad with SwiftUI | [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) and [SwiftUI Pro 2.0 by Paul Hudson](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f2920b63995263f57b3e198674e89a602efba6d2/swiftui-pro) | Compact and expanded layouts, Dynamic Type, VoiceOver, Reduce Motion, appearance and the project's minimum OS |
-| Other mobile app | Platform controls and navigation plus Apple Design's gesture and motion principles where they fit | Gesture, screen reader, large text and back navigation on supported devices |
+| Mobile web or PWA | Native HTML controls, [web interface checks](web-interface-guidelines.md) and [fluid gestures](apple-fluid-interfaces.md) | Narrow and short viewports, safe areas, touch, keyboard, visible focus, larger text and reduced motion |
+| iPhone or iPad with SwiftUI | [SwiftUI design and implementation](#swiftui) and the [instrument control example](../blueprints/mobile/InstrumentLevelControl.swift) | Compact and expanded layouts, Dynamic Type, VoiceOver, Reduce Motion, appearance and the project's minimum OS |
+| Other mobile app | Platform controls and navigation plus applicable [fluid gesture principles](apple-fluid-interfaces.md) | Gesture, screen reader, large text and back navigation on supported devices |
 
-Use the installed Apple Design, SwiftUI Pro and Web Design Guidelines skills where available. This guide summarizes their relevant principles and works on its own. On SwiftUI work, consult SwiftUI Pro's design, accessibility, resizability and views sections for deeper checks. Verify the receiving project's deployment target and SDK before adding a version-specific API.
+Use the local guidance for the surface. Verify the receiving project's deployment target and SDK before adding a version-specific API.
 
 ## Choose a mobile composition by task
 
@@ -32,7 +32,9 @@ For a compact web workspace, make the main task visible early and test it with t
 ## SwiftUI
 
 - Use native Button, Slider, Stepper, Picker, NavigationStack, NavigationSplitView and sheets where the deployment target and existing flow support them. For a small ordered set consider a system wheel picker. For a bounded number use a native adjustable control.
-- Use a binding for the authoritative value and local private state for local interaction. Keep navigation and selection above compact/expanded layout branches. Use available space and ViewThatFits where content could unexpectedly wrap.
+- Use a binding for the authoritative value and local private state for transient interaction. Give one owner to each value. Keep navigation and selection above compact and expanded layout branches so resizing preserves them. Use availability checks for newer APIs if the project still supports older OS versions.
+- Prefer flexible layout based on available space. Give an important label room to wrap, use ViewThatFits when there are deliberate alternate compositions, and check the order of the alternatives at large Dynamic Type. Reserve GeometryReader for behavior that needs measured geometry.
+- Keep important state and actions available while data changes. Render loading, empty, failure and retry states with clear labels. Verify that task cancellation or a stale result cannot replace a newer selection. Check the source of truth before adding a completion screen or success animation.
 - Start with system text styles and semantic colors. Use ScaledMetric for custom dimensions that follow Dynamic Type. Keep text flexible and give VoiceOver controls a name, value, and action. Hide purely decorative drawings. A custom adjustable control should implement increment and decrement via [accessibilityAdjustableAction](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:)).
 - Use accessibilityReduceMotion and retain a discernible selected state without relying on color. Add haptics for meaningful detents when the device and OS support them. Check keyboard and VoiceOver, plus large Dynamic Type, in Simulator or on device before making a native verification claim.
 
@@ -42,4 +44,4 @@ Show press feedback as contact begins and commit based on the platform control's
 
 [Web control study](../blueprints/mobile/control-styles.html) · [SwiftUI level control](../blueprints/mobile/InstrumentLevelControl.swift) · [Apple motion HIG](https://developer.apple.com/design/human-interface-guidelines/motion)
 
-[Design skill coverage](design-skill-coverage.md) lists the integrated sources and optional specialist lookups.
+This workflow draws on [Apple's interface guidance](https://developer.apple.com/design/human-interface-guidelines/) and [SwiftUI Pro 2.0](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f2920b63995263f57b3e198674e89a602efba6d2/swiftui-pro).
