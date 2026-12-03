@@ -36,13 +36,15 @@ while (args.length) {
   else if (flag === '--copy-owned-static' && !copyOwned) copyOwned = true;
   else fail(usage);
 }
-engine ??= 'both';
-if (engine === 'typeui' && responsive) fail('--responsive-shots is a DesignLang option.');
+engine ??= 'typeui';
 if (interaction && !existsSync(interaction)) fail('The interaction plan could not be found.');
 
-const entry = process.env.DESIGNLANG_ENTRY || join(homedir(), '.local', 'design-tools', 'node_modules', 'designlang', 'bin', 'design-extract.js');
-const hasDesignLang = existsSync(entry);
-if (engine === 'designlang' && !hasDesignLang) fail('DesignLang is unavailable. Set DESIGNLANG_ENTRY to the installed bin/design-extract.js.');
+let designLangEntry;
+if (engine !== 'typeui') {
+  const entry = process.env.DESIGNLANG_ENTRY || join(homedir(), '.local', 'design-tools', 'node_modules', 'designlang', 'bin', 'design-extract.js');
+  if (existsSync(entry)) designLangEntry = resolve(entry);
+  else if (engine === 'designlang') fail('DesignLang is unavailable. Set DESIGNLANG_ENTRY to the installed bin/design-extract.js.');
+}
 
 const stamp = new Date().toISOString().replace(/[^0-9A-Za-z]/g, '-');
 const host = url.hostname.replace(/[^0-9A-Za-z.-]/g, '-') || 'page';
@@ -57,8 +59,8 @@ function run(label, command) {
   return child.status === 0;
 }
 let ok = true;
-if (engine !== 'typeui' && hasDesignLang) {
-  const capture = [resolve(entry), url.href, '--out', directory, '--system-chrome', '--no-history', '--responsive', '--motion-runtime'];
+if (designLangEntry) {
+  const capture = [designLangEntry, url.href, '--out', directory, '--system-chrome', '--no-history', '--responsive', '--motion-runtime'];
   if (responsive) capture.push('--responsive-shots');
   ok = run('DesignLang', capture);
 } else if (engine === 'both') {
@@ -66,7 +68,15 @@ if (engine !== 'typeui' && hasDesignLang) {
 }
 if (engine !== 'designlang') {
   const typeui = fileURLToPath(new URL('./design-md.mjs', import.meta.url));
-  ok = run('TypeUI', [typeui, url.href, '--out', join(directory, 'typeui')]) && ok;
+  const capture = [typeui, url.href, '--out', join(directory, 'typeui')];
+  if (responsive) capture.push('--screenshot');
+  ok = run('Desktop capture', capture) && ok;
+  if (responsive) {
+    ok = run('Mobile capture', [
+      typeui, url.href, '--out', join(directory, 'typeui-mobile'),
+      '--width', '390', '--height', '844', '--mobile', '--screenshot'
+    ]) && ok;
+  }
 }
 if (interaction) {
   const recorder = fileURLToPath(new URL('./record-ui.mjs', import.meta.url));

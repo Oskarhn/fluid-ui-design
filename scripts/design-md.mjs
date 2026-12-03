@@ -8,7 +8,7 @@ import { generateDesignMarkdown } from '../vendor/web-platform/design-md-chrome/
 import { generateSkillMarkdown } from '../vendor/web-platform/design-md-chrome/lib/generate-skill-md.mjs';
 import { validateMarkdownOutput } from '../vendor/web-platform/design-md-chrome/lib/validate.mjs';
 
-const usage = 'usage: node design-md.mjs <http(s)://page> [--out NEW_DIRECTORY] [--width PIXELS] [--height PIXELS] [--mode both|design|skill]';
+const usage = 'usage: node design-md.mjs <http(s)://page> [--out NEW_DIRECTORY] [--width PIXELS] [--height PIXELS] [--mobile] [--screenshot] [--mode both|design|skill]';
 const extractor = new URL('../vendor/web-platform/design-md-chrome/content-script.js', import.meta.url);
 
 function dimension(value) {
@@ -17,7 +17,7 @@ function dimension(value) {
   return number;
 }
 
-async function extract(url, viewport) {
+async function extract(url, viewport, screenshot) {
   const browser = await Browser.launch(viewport);
   try {
     const page = await browser.newPage(viewport);
@@ -46,6 +46,7 @@ async function extract(url, viewport) {
       throw new Error('The reference page did not return a usable web document' + (status ? ' (HTTP ' + status + ').' : '.'));
     }
     if (!response.payload.sampledElements) throw new Error('TypeUI found no visible elements.');
+    if (screenshot) await page.screenshot({ path: screenshot, format: 'png' });
     return response.payload;
   } finally {
     await browser.close();
@@ -60,7 +61,9 @@ async function main() {
       out: { type: 'string' },
       width: { type: 'string', default: '1440' },
       height: { type: 'string', default: '900' },
-      mode: { type: 'string', default: 'both' }
+      mode: { type: 'string', default: 'both' },
+      mobile: { type: 'boolean' },
+      screenshot: { type: 'boolean' }
     }
   });
   if (values.help) {
@@ -73,12 +76,13 @@ async function main() {
     throw new Error('Use an HTTP or HTTPS address without embedded credentials.');
   }
   const viewport = { width: dimension(values.width), height: dimension(values.height) };
+  if (values.mobile) viewport.mobile = true;
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const output = resolve(values.out || join('.taste-skill', 'typeui', url.hostname.replace(/[^\w.-]/g, '-') + '-' + stamp));
   mkdirSync(resolve(output, '..'), { recursive: true });
   mkdirSync(output); // A new directory protects any existing DESIGN.md or SKILL.md.
 
-  const payload = await extract(url, viewport);
+  const payload = await extract(url, viewport, values.screenshot ? join(output, 'viewport.png') : undefined);
   const normalized = normalizeExtractedStyles(payload);
   const validation = {};
   if (values.mode !== 'skill') {
