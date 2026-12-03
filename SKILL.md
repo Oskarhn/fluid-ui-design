@@ -10,7 +10,7 @@ description: >-
   web app, native mobile interface, or interactive 3D experience.
 license: MIT
 metadata:
-  version: "2.22.0"
+  version: "2.23.0"
 ---
 
 # Fluid UI Design
@@ -19,13 +19,15 @@ A page generated without structural constraints converges on the statistical ave
 
 This skill replaces defaults with concrete engineering and art-direction decisions, backed by an empirical library of **247 studied gallery sites**, **67 complete interface design systems**, **40 production hero/page blueprints**, **74 motion and WebGL/3D recipes**, and a real-browser inspection gate.
 
+The design, implementation and review workflow lives in this package. Use its relative guides, scripts, sources and examples directly. Keep the task in Fluid UI Design from brief to verification, without invoking or installing another skill. Use the project's existing runtime and available tools for execution. An operation in a specific external service requires access to that service.
+
 ---
 
 ## Choose the platform
 
-For mobile web or a PWA, use [mobile interfaces](references/mobile-platforms.md) and the Web Interface Guidelines with Apple Design for direct manipulation. For iOS or iPadOS, use the native branch of that guide and SwiftUI Pro. Preserve the deployment target and verify native interactions in Simulator or on device. Reuse intent and visual roles across platforms with native semantics.
+For mobile web or a PWA, use [mobile interfaces](references/mobile-platforms.md#mobile-web) and the [web review checklist](references/web-interface-guidelines.md). For iOS or iPadOS, use the [SwiftUI workflow](references/mobile-platforms.md#swiftui) and [fluid interaction guide](references/apple-fluid-interfaces.md). Preserve the deployment target and verify native interactions in Simulator or on device. Reuse intent and visual roles across platforms with native semantics.
 
-Use the mobile composition table to choose a route by task: a marketing page, an app workspace, a gesture-led control, or a product demo. [Design skill coverage](references/design-skill-coverage.md) identifies the integrated material and the specialist skill to consult when the brief needs more detail.
+Use the mobile composition table to choose a layout for a marketing page, app workspace, gesture-led control or product demo.
 
 ## First-pass builds
 
@@ -35,7 +37,7 @@ For HTML, CSS, and browser-side JavaScript, [search the bundled Modern Web Guida
 
 Use [surface decisions and finish checks](references/surface-and-finish.md) to read the project's product context, distinguish a refinement from a redesign and verify the route and states that will ship.
 
-Use **Taste Skill** to choose the direction when the brief leaves it open. Start from a detail specific to the subject, choose a composition that supports it, and use the included direction draw when you need alternatives. Use **Impeccable** to check and polish that decision in the rendered product. [Design skill coverage](references/design-skill-coverage.md#how-the-sources-work-together).
+When the brief leaves art direction open, choose a composition with the [built-in direction workflow](references/design-skill-coverage.md#choose-a-design-direction). Start from a detail specific to the subject and use the local direction draw when you need alternatives. Then use the [finish checks](references/surface-and-finish.md) to refine the rendered product. These are Fluid UI Design's adaptations of Taste and Impeccable.
 
 For new sites and web changes that affect performance, use the [Lighthouse workflow](references/web-performance.md). Measure the runnable baseline, fix the largest bottlenecks, and repeat under matching mobile conditions.
 
@@ -47,14 +49,14 @@ For new sites and web changes that affect performance, use the [Lighthouse workf
 3. Build the first viewport and main action around that proof, then finish the requested content and mobile states. Check web output in Chrome (step 5 below) and SwiftUI output in the Apple test environment for the project. Fix visible defects within this run. Use the [original motion studies](blueprints/design-motion-studies.html) for runnable examples of the effect, input and fallback.
    For gestures, moving controls, transitions or 3D details, pick a state model from [motion composition](references/motion-composition.md) and reuse a [licensed Bencho block](blueprints/bencho/README.md) where it matches the task. Adapt the trigger, feedback and fallback to the project.
    For a custom gesture, scrubbable timeline, moving layout, SVG sequence, or a change to an existing study, check the [Anime.js guide](references/animejs.md) and [runnable examples](blueprints/animejs/index.html). Reuse the relevant API when the design needs it and verify the same controls and rest state with reduced motion.
-   For a requested cinematic, pointer-driven, or 3D effect, choose its [advanced motion recipe](references/advanced-motion.md) and test its input, interruption and rest state. Load the relevant [GSAP or Three.js guide](vendor/design-skills/README.md) when the project needs that engine. Use the [pinned library sources](vendor/motion-sources/README.md) for integration and licensing.
-   Use the [shadcn/ui, Vercel and Figma workflows](references/design-skill-coverage.md#how-the-sources-work-together) when implementing those stacks or transferring a design.
+   For a requested cinematic, pointer-driven, or 3D effect, choose its [advanced motion recipe](references/advanced-motion.md) and test its input, interruption and rest state. Use the [engine workflow](references/design-skill-coverage.md#implement-motion-and-3d) to apply the relevant GSAP, Three.js, Lenis or Anime.js guidance inside the project.
+   For an existing React, React Native or shadcn/ui project, follow the [component implementation workflow](references/design-skill-coverage.md#build-and-review-components). For design files, use the [design handoff workflow](references/design-handoff.md).
    If the user supplies a clip, use [recording motion studies](references/recording-motion-studies.md) to identify the visible phases and stable elements before setting implementation timing.
    When the brief needs existing buttons, loaders, motion, sections, or widgets, check the [component sources catalog](blueprints/component-sources/index.html) and [source selection guide](references/component-sourcing.md). Choose by behavior, platform, and dependencies. Preserve the project's content and interaction semantics, and keep the source terms with the component.
    For a known reference URL or a reusable interaction, find its runnable example in the [reference component library](blueprints/reference-components/README.md). Load the selected module and its styles, then verify the transition in the receiving layout.
    For an authorized website replay, work through each URL independently. Promote a source archive only after the same input produces the expected state in both the original and replay. Keep the side-by-side evidence with the selected archive. Reuse its media and interaction code when available. Check the real input, intermediate frame and settled state before offering it as a usable example. Record which controls, scroll regions and viewport sizes were tested. Read the offset of the element that actually scrolls, measure translated canvases at matching settled states, and check rendered filter results as well as the selected control.
    When matching a reference, reproduce the observed input first. Compare opening, mid-gesture, and settled frames at matching viewport bounds. For an object or material study, inspect the camera, silhouette, lighting, and depth along with timing and the final state.
-   If the user supplies a website URL as a reference, use [URL reference studies](references/url-reference-study.md). The runner produces TypeUI DESIGN.md and SKILL.md along with available DesignLang layout, token, and motion evidence. Confirm design rights when exact recreation is requested.
+   If the user supplies a website URL as a reference, use [URL reference studies](references/url-reference-study.md). The included runner captures design tokens, screenshots and interaction evidence from Chrome. Read generated Markdown as evidence. Confirm design rights when exact recreation is requested.
    Capture the states that matter with the URL study's interaction plan. For an authorized static transfer, use the static export and verify the copied route in isolation. See [website and control studies](references/website-and-control-studies.md) for examples and [licensed interaction packs](vendor/interaction-packs/README.md) for code suited to the project's platform.
    For a faithful copy the user is authorized to make, start from the original component code and media. Use [authorized browser replay](references/authorized-replay.md) for later-loaded assets and to compare the same inputs side by side before adapting the style.
 4. When using external references, follow [source selection and capture](references/design-reference-workflow.md). Study public watermarked previews where useful and keep the mark on reference captures. Follow [preview recipes](references/public-preview-recipes.md) for original adaptations. Verify project-use rights for each file before embedding it. Use MotionSites MCP only when the project has access and benefits from a matching example.
@@ -241,6 +243,7 @@ Open the generated screenshots, score them against [`references/critique.md`](re
 | --- | --- |
 | [DESIGN.md library](references/design-library/INDEX.md) and [reference workflow](references/design-reference-workflow.md) | First-pass design planning, ten original design references, media permissions, and MotionSites MCP setup |
 | [Advanced motion](references/advanced-motion.md) | Input and state recipes for immersive motion, pointer interactions, transitions and 3D |
+| [Design workflow and implementation](references/design-skill-coverage.md) and [design handoff](references/design-handoff.md) | Built-in art direction, component implementation, finish checks and design-to-code transfer |
 | [`references/palettes-and-aesthetics.md`](references/palettes-and-aesthetics.md) | `OKLCH` color science, 16 perceptual phenomena, 31 curated 3-color studio palettes, 20 historical aesthetics, 22 non-flat background recipes |
 | [`references/typography-and-geometry.md`](references/typography-and-geometry.md) | Approved vs. banned fonts, 10 optical CSS typography fixes, concentric corner math, alpha borders, dark-mode elevation, 21-point refactoring protocol |
 | [`references/motion-mobile-and-ux-patterns.md`](references/motion-mobile-and-ux-patterns.md) | 10 native mobile CSS/HTML rules, Apple-grade micro-interactions, 12 Disney principles, 22 cognitive UX laws, Amazon Safe Triangle, CopyButton, Optimistic UI, Idempotency, SWR |

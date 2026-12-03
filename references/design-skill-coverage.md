@@ -1,36 +1,37 @@
-# Design skill coverage
+# Design workflow and implementation
 
-Fluid UI Design combines a portable core with optional specialist lookups. Use the receiving project's brief and platform to select the reference that resolves the current design decision.
+Use these instructions from Fluid UI Design. The [source inventory](../vendor/design-skills/sources.json) records where the methods came from and which versions are included.
 
-## How the sources work together
+## Choose a design direction
 
-| Stage | Guide | What to do |
-| --- | --- | --- |
-| Choose a direction | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Inventory the subject's own objects, data, imagery, and constraints. Use the built-in draw to pick a page or app direction when the design is open. Carry one idea into the composition, typography, and imagery. Use the project's existing direction for focused refinements. |
-| Finish the surface | [Impeccable](https://github.com/pbakaus/impeccable) | Read the real product and design context. Inspect the rendered primary action, then correct the most visible hierarchy, content, interaction, and responsive problems. See [surface and finish](surface-and-finish.md). |
-| Build and review web UI | [Vercel](https://vercel.com/docs/agent-resources/skills) | Apply its interface checks to focus, keyboard access, forms, scroll and image loading. Consult the React, composition, or native rules only for that project's stack. |
-| Implement components | [shadcn/ui](https://ui.shadcn.com/docs/skills) | Inspect `components.json`, the project's base library, aliases, installed parts and tokens. Prefer a composable primitive and review a registry item's dependencies, file additions and diffs before applying it. Use its focus and dismiss behavior in the receiving layout. |
-| Transfer design and code | [Figma](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP) | Read the selected frame, screenshot, variables and component context. Map design roles and variants to existing components, then compare the rendered result with the frame at matching bounds. Route design generation, library work and motion to their own workflows. |
-| Build advanced motion | [GSAP](https://github.com/greensock/gsap-skills) and [Three.js](https://threejs.org/manual/) | Use GSAP for coordinated timelines, scroll progress and interruption. Use Three.js when camera, depth, materials or particle buffers matter. Give the effect one owner and make the resting content usable at reduced motion. |
+1. Identify the surface's job, its audience and the action that matters. Use the existing design for focused changes. For an open brief, collect the subject's specific objects, images, data and constraints. Identify a detail strong enough to build the first screen around.
+2. Use [the direction draw](../scripts/draw.mjs) and its [local library](../library/) to compare three compositions when direction is open. Deal the selected composition in full. Choose a [style study](../styles/INDEX.md) when the brief already specifies a visual language. A product whose main action is editing or comparing starts with [app screens](app-screens.md).
+3. Place the subject, headline and primary action before adding decorative detail. Give the mobile layout its own reading order and media crop. Use the [hero studies](hero-composition.md) and [media workflow](design-reference-workflow.md) as appropriate.
+4. Review the rendered work with [surface and finish](surface-and-finish.md), including its primary action and a likely failure state. Fix visible hierarchy, readability and control problems before tuning polish. This follows Taste's subject-led direction and Impeccable's critique in a single pass through the project.
 
-The [pinned source pack](../vendor/design-skills/README.md) provides the upstream files and notices. The first two stages establish the page or app's design. The remaining lookups support the implementation and review decisions that arise from it.
+## Build and review components
 
-## What is integrated
+- **Web UI.** Read the [local web review checklist](web-interface-guidelines.md) before implementation. Use semantic controls and test focus, dismissal, errors, reflow and loading through the actual route. Run the [local browser inspector](../scripts/inspect.mjs) and [performance workflow](web-performance.md) where applicable.
+- **React.** Keep state at the closest owner shared by its consumers. Compose recurring slots, state and variants before a component grows a matrix of Boolean props. Start independent requests together, reserve client bundles for interactive work and defer code needed only after a user opens something. Compare the [bundled composition rules](../vendor/design-skills/vercel/skills/composition-patterns/rules/) or [React performance rules](../vendor/design-skills/vercel/skills/react-best-practices/rules/) to the version in the project.
+- **React Native.** Follow the [mobile guide](mobile-platforms.md) and use platform press feedback and safe areas. Keep large lists virtualized, keep expensive work out of row renders and use UI-thread animation only when the stack already supports it or the interaction needs it. Check the matching [bundled native rules](../vendor/design-skills/vercel/skills/react-native-skills/rules/).
+- **shadcn/ui.** Read `components.json`, the manifest and the local component source. Match the configured style, base primitive library, aliases, CSS variables and tokens. Use what the project already ships. For a missing part, inspect the [included official references](../vendor/design-skills/shadcn/skill/) and [Radix sources](../vendor/design-skills/shadcn/radix-ui/), or resolve the selected registry item for the project's configuration. Review new files and dependencies before applying it. Keep the primitive's roles, focus management, Escape, dismissal and keyboard selection in the receiving layout. Test open, close, disabled and error states where relevant.
+- **Missing primitive.** Use [UI library picks](ui-library-picks.md) when the current stack has a concrete gap. Read the project manifest and match the implementation to that version.
 
-| Source | Coverage and use |
+## Implement motion and 3D
+
+1. Define the input, start, intermediate and resting states. Give the timeline one owner, including resize, reduced motion, interruption and cleanup. Use [motion composition](motion-composition.md) and [runnable advanced motion studies](../blueprints/advanced-motion/index.html) to choose a pattern.
+2. For GSAP, scope animations and selectors to the component and revert them on teardown. Use labeled timelines for coordinated sequences and map scroll progress only where it explains the scene. Use a single clock if the project pairs GSAP with Lenis. The [bundled timeline](../vendor/design-skills/gsap/skills/gsap-timeline/SKILL.md), [ScrollTrigger](../vendor/design-skills/gsap/skills/gsap-scrolltrigger/SKILL.md) and [performance](../vendor/design-skills/gsap/skills/gsap-performance/SKILL.md) references cover the relevant APIs.
+3. For Three.js, decide what needs depth, camera, lighting or GPU buffers. Keep controls and essential copy in the accessible UI. Cap pixel ratio according to device performance, pause offscreen rendering, dispose of scene resources on teardown and provide a usable still state. Use [Three.js recipes](techniques/3d-and-webgl.md) and read the bundled [interaction](../vendor/design-skills/three-skill/skills/threejs-interaction/SKILL.md), [shaders](../vendor/design-skills/three-skill/skills/threejs-shaders/SKILL.md), or [performance](../vendor/design-skills/three-skill/skills/threejs-performance/SKILL.md) reference as needed.
+4. For custom SVG, text or layout animation that fits Anime.js, use the [integration guide](animejs.md) and [pinned runnable workbench](../blueprints/animejs/index.html). Check that the same input and result work with reduced motion.
+
+## Match the remaining guide to the task
+
+| Task | Use within Fluid UI Design |
 | --- | --- |
-| Apple Design | Selected principles for direct manipulation, responsiveness, interruption, velocity handoff, typography and accessibility are in [Apple Fluid Interfaces](apple-fluid-interfaces.md) and [Mobile interfaces](mobile-platforms.md). For a complex gesture, consult the installed Apple Design skill as well. |
-| SwiftUI Pro | Selected native layout, state, accessibility and review practices are summarized in [Mobile interfaces](mobile-platforms.md). The audit used [Paul Hudson's 2.0 source](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f2920b63995263f57b3e198674e89a602efba6d2/swiftui-pro). The original is available at that revision and can be consulted on demand. |
-| Awesome Design Skills | All 67 style directories are in [styles](../styles/INDEX.md). On the audited machine all 134 files from the installed reference tree had byte-identical counterparts in this repo. Select a style that serves the subject and the platform. |
-| Design Taste Frontend | All nine direction-library files matched the installed source byte for byte in the local audit. The direction generator and browser inspection scripts are adapted here. The [surface finish](surface-and-finish.md) also draws on the pinned current Taste Skill revision's browser finish workflow. |
-| Impeccable | [Surface decisions and finish checks](surface-and-finish.md) uses its project context, design intent and production hardening guidance for the requested surface. |
-| UI Craft & Anti-AI-Slop | The repo covers its core production topics in [geometry and typography](typography-and-geometry.md), [palette studies](palettes-and-aesthetics.md), and [mobile motion](motion-mobile-and-ux-patterns.md). The [design defaults](design-defaults.md) hold project-specific preferences when a technique has competing defaults. |
-| Frontend Design | The [first-build workflow](design-reference-workflow.md) applies its subject-led direction, one strong composition and visual critique. Use the installed skill for deeper art direction on a distinct web project. |
-| Web Design Guidelines | The [web review checklist](web-interface-guidelines.md) and [mobile guide](mobile-platforms.md) apply accessible controls, focus, reflow and motion checks. Use the installed Vercel-backed review skill when auditing web UI. |
-| MotionSites Web Builder | The [example library](../examples/INDEX.md) contains the installed 40 example briefs as adaptations, alongside media studies and recipes. Use it for media selection, deliberate composition and a phone-specific crop. |
-| Stageshow | The [bundled skill](../stageshow/SKILL.md) includes examples, framing and verification for product demonstrations, including phone scenes. Use it when the request calls for a proof asset or scripted product demo. |
-| Pick UI Library | [UI library picks](ui-library-picks.md) is available for choosing a missing frontend primitive. Check the project's existing implementation first. The installed skill is an explicit lookup. |
+| Touch gestures, native controls and SwiftUI | [Mobile interfaces](mobile-platforms.md) and [Apple fluid interactions](apple-fluid-interfaces.md) |
+| Site reference, component source or footage | [URL studies](url-reference-study.md), [component sourcing](component-sourcing.md), [design reference workflow](design-reference-workflow.md) and [recorded motion](recording-motion-studies.md) |
+| Figma, Penpot, annotated frames or screen recordings | [Design handoff](design-handoff.md) |
+| Scripted UI walkthrough, product illustration or cursor animation | [Included Stageshow workflow](../stageshow/SKILL.md), with [examples](../stageshow/examples/) and its [rehearsal runner](../stageshow/scripts/film.mjs) |
+| Interface material, optical type and visual review | [Style studies](../styles/INDEX.md), [geometry and type](typography-and-geometry.md) and [design defaults](design-defaults.md) |
 
-Use Figma design-to-code, Figma SwiftUI, xtool-iOS, ArtCraft/Flutter, e2e or a launch-video skill when the task involves that tool or deliverable. They support handoff, build, test or presentation work around the design. Use the platform's own component and navigation conventions in the shipped interface.
-
-Installed file matches describe the audit on 24 November 2026. The Impeccable and upstream Taste Skill review took place on 25 November 2026. Earlier research and shipped adaptations are documented in [BACKGROUND.md](../BACKGROUND.md).
+The [pinned source pack](../vendor/design-skills/README.md) and [background](../BACKGROUND.md) contain source and license details. Read the needed files as part of the workflow here.

@@ -19,6 +19,6 @@ This directory is the local source library for Anime.js, GSAP, Lenis, and React 
 
 Use the [design defaults](../../references/design-defaults.md) when selecting effects. The [recording studies](../../references/recording-motion-studies.md) can help turn a reference into a testable interaction.
 
-On another machine, clone the upstream repository under this directory and check out its pinned revision. Use the upstream link when a local checkout is unavailable. The existing site or app owns the dependencies it actually uses.
+For project work, use the built-in guides and examples above with the receiving project's existing runtime. The pinned checkouts are optional upkeep resources for inspecting upstream source. Use the corresponding versioned link when you need to verify an API implementation or license.
 
-For the complete Anime.js release on another machine, clone tag `v4.5.0` under `animejs/` and unpack the output of `npm pack animejs@4.5.0 --ignore-scripts` under `animejs-package/`. Check the tarball integrity and bundle SHA-256 recorded in the inventory. Use a package-manager dependency when building a project.
+When refreshing the vendored Anime.js workbench, verify the package and bundle against the integrity values in the inventory. Use a project package-manager dependency when the receiving app needs the library.

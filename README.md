@@ -6,7 +6,7 @@ A web, interface, motion, and 3D engineering skill for **Codex, Claude Code, Cur
 
 Unconstrained models build the average of their training corpus: a centered headline with one italicized word, an eyebrow badge above every section, `Geist` or `Instrument Serif`, three bordered icon cards, and muddy sRGB gradients. **Fluid UI Design** replaces those defaults with concrete geometry, perceptual color math (`OKLCH`), optical typography, velocity-aware spring physics, WebGL/3D architectures, and a real-browser inspection gate.
 
-The core rules and reference blueprints require no external runtime or API key. Optional local scripts deal empirical layout directions (`Node 18+`), fetch open-archive imagery, and measure rendered layouts in headless Chrome (`Node 22+`) or Playwright.
+Install Fluid UI Design once. The design, implementation and review instructions use the guides, examples and scripts in this repository. The direction draw uses Node 18+. Browser capture uses Node 22+ and Chrome or Chromium. A requested live operation in Figma, Penpot or another service uses that service's access.
 
 ---
 
@@ -21,7 +21,7 @@ Choose it when generated pages or application screens need specific engineering 
 - **Draw from 800+ empirical blueprints, style systems, product-UI demos, and 3D recipes.** Combines data from **247 studied Awwwards and One Page Love sites** (`library/`), **69 Stageshow product-UI scenes and cursor demos** (`stageshow/`), **67 design systems** (`styles/`), **40 full hero/page prompts** (`examples/`), **50+ public video loops and 30 cutouts** (`media/`), and **74 motion, shader, and Three.js/WebGL recipes** (`references/techniques/` and `blueprints/`).
 - **Measure the render in a real browser.** `scripts/lint.mjs` scans source code for stock patterns; `scripts/inspect.mjs` renders the page at `1440px`, `768px`, and `390px` over the Chrome DevTools Protocol to verify two-line headlines, outer margin symmetry, contrast, and zero layout collapse; `stageshow/scripts/film.mjs --gate` films multi-frame contact sheets of scripted UI demos to catch layout jumps and loop seams before delivery.
 - **Code against browser guidance.** The [bundled Modern Web Guidance CLI](references/web-platform.md) retrieves implementation guides and Baseline fallback advice before you choose web APIs.
-- **Study web references by URL.** The [URL study](references/url-reference-study.md) runs TypeUI for DESIGN.md and SKILL.md and collects responsive and motion evidence with DesignLang when installed.
+- **Study web references by URL.** The [bundled URL study](references/url-reference-study.md) extracts desktop and mobile design reports, saves screenshots and records planned interactions in Chrome. Use it to compare reference and implementation.
 - **Measure performance before and after.** The [Chrome Lighthouse workflow](references/web-performance.md) measures a served page under matching mobile settings and reports how LCP, layout stability, startup blocking, and transfer size changed.
 
 ---
@@ -103,7 +103,7 @@ For interactive controls, [motion composition](references/motion-composition.md)
 
 [Component sources](blueprints/component-sources/index.html) searches Uiverse, ForgeUI and Uilora by category and framework. Browse the [source selection guide](references/component-sourcing.md) for licensing, imports and testing.
 
-[Advanced motion](references/advanced-motion.md) maps immersive scroll, cursor, mask and 3D effects to their input and resting state. Try six interactive studies in the [workbench](blueprints/advanced-motion/index.html). See [design skill coverage](references/design-skill-coverage.md) for the roles of Taste, Impeccable and the pinned implementation guides.
+[Advanced motion](references/advanced-motion.md) maps immersive scroll, cursor, mask and 3D effects to their input and resting state. Try six interactive studies in the [workbench](blueprints/advanced-motion/index.html). The [built-in workflow](references/design-skill-coverage.md) adapts Taste for art direction, Impeccable for visual critique and the pinned implementation guides for their specific stacks. The [design handoff](references/design-handoff.md) covers Figma, Penpot and exported references.
 
 [Pinned motion-library sources](vendor/motion-sources/README.md) gives local lookup paths, integration guidance and upstream revisions for Anime.js, GSAP, Lenis and React Bits. The [Anime.js guide](references/animejs.md) and [workbench](blueprints/animejs/index.html) cover custom timelines, SVG drawing, drag, layout, scroll, text and pointer-driven animation.
 

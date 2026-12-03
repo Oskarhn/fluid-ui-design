@@ -21,7 +21,7 @@ Use the surface's job, including when a single product offers several different 
 
 Apply [design defaults](design-defaults.md) and the brief when choosing visual treatment and motion. Document meaningful style exceptions with the reason.
 
-For a first pass with open art direction, use Taste Skill to pick a composition supported by the subject's own imagery, materials, or data. At review, use Impeccable's product context and critique to check that the choice survived the build. Correct the largest problems in hierarchy, readability and the primary action before tuning effects. See [how the sources work together](design-skill-coverage.md#how-the-sources-work-together).
+For a first pass with open art direction, follow the [built-in direction workflow](design-skill-coverage.md#choose-a-design-direction). Pick a composition supported by the subject's imagery, materials or data. At review, check whether that choice holds up in the rendered product. Correct the largest problems in hierarchy, readability and the primary action before tuning effects.
 
 If you use a [behavioral pattern](behavioral-design.md), check the decision or action it supports. For example, verify that a buyer can compare total prices or that a person can edit a goal and stop reminders.
 
