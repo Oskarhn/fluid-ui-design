@@ -24,6 +24,20 @@ Choose one primary design from the [design library](design-library/INDEX.md) or 
 - [MotionSites](https://motionsites.ai/) offers project prompts, [3D examples](https://motionsites.ai/3d-websites) and [animated backgrounds](https://motionsites.ai/backgrounds). The [terms](https://motionsites.ai/terms) prohibit bulk collection and redistribution of prompts/source. Request only the designs relevant to the current project via the official UI or MCP.
 - [GetDesign](https://getdesign.ai/) provides a limited number of free copies and paid access to more DESIGN.md files. Its terms permit licensed project use and restrict scraping and redistribution. Use the copy control within the displayed quota. Check the rights of each separate asset.
 
+### Find a reference for one decision
+
+| Design decision | Source and what to look for |
+| --- | --- |
+| Type for a particular tone or use | [Arcotype](https://www.arcoty.pe/) for font discovery and pairings. Compare candidates using the actual copy and language, then check the font's license with its publisher. |
+| Mobile onboarding and app flows | [ScreensDesign](https://screensdesign.com/) for screen sequences and recordings. Compare how the flow starts, handles a permission or interruption, and reaches a usable result. |
+| App icon identity | [Iconly](https://iconly.design/) for silhouettes, contrast and how icons read at launcher size. Use an original app icon or an asset licensed for that role. |
+| Interactive components with source | [Bencho](https://bencho.dev/) to study working controls. Check the chosen component's source and terms and start from an [included block](../blueprints/bencho/README.md) when one fits. |
+| One UI pattern, such as an error page | [CollectUI](https://collectui.com/) for visual comparisons. Follow the original project when a published interaction or recovery path matters. |
+| Premium or cinematic motion | [MotionSites](https://motionsites.ai/) for specific 3D, section or background references. Capture the input, change and resting state of an accessible preview. |
+| Art direction across different styles | [Inspora](https://www.inspora.design/websites) for website references across industries or treatments. Use the original work to verify behavior and credit the creator. |
+
+Pick the source that answers the brief's open question. Use the included design studies and components for a local starting point.
+
 Make your own notes with the source URL and observed date, purpose, first-screen hierarchy, media relationship, mobile change, and behavior through one complete interaction. Separate what the browser showed from a proposed implementation value. Use the [website motion studies](site-motion-studies.md) for examples with known source behavior. A title in a gallery is evidence of the category and subject. A measured duration needs timed frames or browser verification.
 
 ## Capture and reuse
