@@ -22,6 +22,12 @@ Run Chrome Lighthouse on the implemented route for new websites and changes that
 
 Use the bundled guidance with `node <skill>/scripts/web-guidance.mjs search "improve largest contentful paint"` and retrieve the matching guides. Preserve the first-screen composition, accessibility, and the user's action while making changes.
 
+## Check motion during the actual action
+
+Record the scroll, drag or transition in the [Chrome DevTools Performance panel](https://developer.chrome.com/docs/devtools/performance/reference#frames). Check late and dropped frames during the action, using a representative device and a documented refresh rate or throttling profile. A 60 Hz display has about 16.7 ms between refreshes. An average of 24 FPS can still hide visible stalls in interactive motion.
+
+Where a trace shows a stall, distinguish input work, layout, paint and GPU rendering. Start with transform and opacity when they express the intended change. For layered motion, fade the shared wrapper when the layers should read as a single object. Separate fades can expose a seam where layers overlap. Compare the original and simplified effect using the same input, and check the static result with reduced motion.
+
 ## Run and compare the reports
 
 Open the **Lighthouse** panel in Chrome DevTools and select **Navigation**, **Mobile**, and **Performance**, or use the CLI. This example pins Lighthouse 13.6.0 and needs Node 22.19 or later and Chrome. Use a new output directory for each side of the comparison.

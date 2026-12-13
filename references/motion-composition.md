@@ -15,6 +15,25 @@ Start with the action and the information that changes. Record the states the us
 | Reveal in chapters | A finite scroll range selects or blends adjacent scenes while the frame stays fixed. Expose the same chapters through controls on mobile and reduced motion. | Product assembly, a gallery tour, a changing evidence panel or an interactive type specimen. |
 | Known progress and completion | Idle → active → success, error or cancellation. Show numeric progress from real work. For unknown duration show an indeterminate state and separately handle completion. | Progress buttons, copy acknowledgment, downloads and uploads. Keep the label, focus and retry control available. |
 
+## Small interactions by state
+
+Choose an effect that makes the current change easier to notice or understand. Test a repeated input, the settled state, keyboard and touch where relevant, and reduced motion.
+
+| Interaction | Build and verify |
+| --- | --- |
+| 3D tilt, stacked cards and avatar previews | Keep the outer hit area still. Tilt the inner visual on a fine pointer and settle to neutral on exit. A stack may fan out to show adjacent items. Give any name, action or preview an equivalent through focus, tap or an explicit control. |
+| Number pop-in, icon swap and label change | Reserve the number's width with tabular numerals or a measure that fits the largest expected value. Use a short movement for changed digits, an icon or a label, keeping the unit, focus and hit area stable. Update the accessible name if the action changes. For a live announcement, report the committed value once. |
+| Expanding plus and dropdown morph | Use a real disclosure trigger. Open from the trigger and rotate or replace the plus as the expanded state changes. For a dropdown, let final content determine its size and keep the trigger and menu usable during an interrupted open or close. Test keyboard entry, Escape and focus return when applicable. |
+| Success check and confetti burst | Show a durable success message after the operation succeeds. A brief check can acknowledge the result. Reserve a single short burst for a meaningful milestone, keep controls visible, and use the same message with reduced motion. |
+| Validation shake and input clear with dissolve | Mark the invalid field and explain what to fix. If shaking helps on a failed submit, use a single small pulse and leave the error visible. Clear the actual value immediately on activation and keep focus in the field. Fade a decorative layer if useful while the cleared value is already reflected in the form. |
+| Skeleton reveal and loading shimmer | Use a skeleton when the upcoming layout is known and the wait is noticeable. Reserve the finished content's geometry and mark the region busy while it loads. Replace the placeholder on completion, failure or cancellation. A moving shimmer can signal loading when useful. Use a stationary placeholder in reduced motion. |
+| Text reveal and surface shimmer | Keep readable text in the DOM in its intended order. For a deliberate title entrance, animate a mask on a wrapper that preserves the original text and expose the whole title immediately with reduced motion. Use a soft or irregular light sweep for a material or a brief state cue. Keep persistent headlines and instructions readable throughout. |
+| Toast entry and exit | Keep status feedback out of the focus path. Preserve important errors or undo actions long enough to act on them. Test manual dismissal, rapid repeated events and the cleared state. Keep status announcements independent of the transition. |
+| Like button and checkbox check | Change one underlying state, then animate the fill or check to match it. Use a toggle button with an accessible pressed state for the like and a native checkbox or equivalent semantics for selection. Test a quick second press. On a failed save, restore the last saved state and explain what happened if the failure still applies to the current selection. |
+| Learn-more hover | Keep a link for navigation and a button for a disclosure. A moving underline or a local cue may call attention to the destination. Keep the label and action usable on touch and keyboard. |
+
+Measure frame pacing in the [performance workflow](web-performance.md#check-motion-during-the-actual-action) when adding sustained or interaction-driven motion.
+
 ## Hold the design together
 
 - Use the project's type, color and sizes. Match each incoming CSS custom property to its semantic job. A transform token belongs to the component. A foreground token normally comes from the host project.
