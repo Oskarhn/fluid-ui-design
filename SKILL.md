@@ -10,7 +10,7 @@ description: >-
   web app, native mobile interface, or interactive 3D experience.
 license: MIT
 metadata:
-  version: "2.23.0"
+  version: "2.24.0"
 ---
 
 # Fluid UI Design
@@ -36,6 +36,7 @@ For a request to build a page, deliver the working page in the same run. Read th
 For HTML, CSS, and browser-side JavaScript, [search the bundled Modern Web Guidance](references/web-platform.md) before choosing APIs or adding dependencies. Retrieve the guides that match the implementation and check the project's browser support target and the documented fallbacks.
 
 Use [surface decisions and finish checks](references/surface-and-finish.md) to read the project's product context, distinguish a refinement from a redesign and verify the route and states that will ship.
+For a public page meant to be shared, verify its [link preview](references/surface-and-finish.md#check-the-link-preview-for-public-pages).
 
 When the brief leaves art direction open, choose a composition with the [built-in direction workflow](references/design-skill-coverage.md#choose-a-design-direction). Start from a detail specific to the subject and use the local direction draw when you need alternatives. Then use the [finish checks](references/surface-and-finish.md) to refine the rendered product. These are Fluid UI Design's adaptations of Taste and Impeccable.
 
@@ -47,7 +48,7 @@ For new sites and web changes that affect performance, use the [Lighthouse workf
 2. Before coding, specify the first screen at desktop and mobile, the main image, footage, or visualization and its fallback, type and color tokens, section order, and the behavior and rest state of any signature motion. For tighter briefs the [one-page design plan](references/design-reference-workflow.md) is sufficient in place of dealing multiple speculative directions in step 2 below.
    For a marketing or product hero, use [hero composition studies](references/hero-composition.md), including the [three supplied hero references](references/hero-composition.md#three-supplied-hero-references), to place the main subject, headline, and primary action before adding motion.
 3. Build the first viewport and main action around that proof, then finish the requested content and mobile states. Check web output in Chrome (step 5 below) and SwiftUI output in the Apple test environment for the project. Fix visible defects within this run. Use the [original motion studies](blueprints/design-motion-studies.html) for runnable examples of the effect, input and fallback.
-   For gestures, moving controls, transitions or 3D details, pick a state model from [motion composition](references/motion-composition.md) and reuse a [licensed Bencho block](blueprints/bencho/README.md) where it matches the task. Adapt the trigger, feedback and fallback to the project.
+   For gestures, moving controls, transitions or 3D details, pick a state model from [motion composition](references/motion-composition.md). For smaller control and status changes, use its [interaction recipes](references/motion-composition.md#small-interactions-by-state). Reuse a [licensed Bencho block](blueprints/bencho/README.md) where it matches the task.
    For a custom gesture, scrubbable timeline, moving layout, SVG sequence, or a change to an existing study, check the [Anime.js guide](references/animejs.md) and [runnable examples](blueprints/animejs/index.html). Reuse the relevant API when the design needs it and verify the same controls and rest state with reduced motion.
    For a requested cinematic, pointer-driven, or 3D effect, choose its [advanced motion recipe](references/advanced-motion.md) and test its input, interruption and rest state. Use the [engine workflow](references/design-skill-coverage.md#implement-motion-and-3d) to apply the relevant GSAP, Three.js, Lenis or Anime.js guidance inside the project.
    For an existing React, React Native or shadcn/ui project, follow the [component implementation workflow](references/design-skill-coverage.md#build-and-review-components). For design files, use the [design handoff workflow](references/design-handoff.md).
