@@ -30,6 +30,8 @@ If you use a [behavioral pattern](behavioral-design.md), check the decision or a
 1. Choose one primary visitor action and one likely failure or edge case. Pick cases that the surface can actually reach. For a form this can be long input and a failed submit; for a gallery it can be a missing image and keyboard selection.
 2. Run the current build and capture the actual route, not just a source shell. Test normal and narrow layout, plus an affected keyboard and touch path. Check long or localized copy, and loading, empty, error, retry or reduced-motion behavior when any of them apply. Check iOS and Android in the relevant emulator or device when building a native surface.
    - For an app flow with a finish, complete the main task and inspect the first screen that follows. Verify that it shows the confirmed result before home or an optional request. Check that the person can continue or dismiss, and that they can reopen any milestone from history.
+   - On web pages, keep keyboard focus visible against every adjacent surface. Check that rounded masks, drawers and sticky chrome leave it visible. At 320 CSS px and with larger text, fix document-level sideways scrolling at the element that causes it. Keep deliberate two-dimensional content, such as a comparison table, within its own usable region. [Focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) · [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+   - For a tall mobile section that should stay stable as browser chrome moves, use `svh` as a minimum size and let content grow. Use `dvh` for a surface that should resize with the visible viewport. Check both browser chrome states and any relevant on-screen keyboard path. [Viewport units](https://www.w3.org/TR/css-values-4/#viewport-relative-lengths).
 3. For a web build, produce a fresh measurement report and screenshots with the [browser inspector](../scripts/inspect.mjs).
 
 ```bash
@@ -41,6 +43,10 @@ Use `--app` for an operational web workspace and `--widths` when specific target
 4. For a new site or a performance-sensitive change, run [Chrome Lighthouse](web-performance.md) against the served build. Keep comparable before and after reports and exercise the main action separately on a throttled mobile connection. If an earlier baseline is unavailable, report the current measurement.
 
 Record the route, widths and checks that ran. Address issues that prevent the user from completing the task, then fix the biggest visual issues together. Recheck the current build. In the handoff, give the evidence and any remaining gaps. The report measures the rendered route; task success and visual quality still require inspection.
+
+## Check the link preview for public pages
+
+Use a descriptive page title and description for the route. When a public page is meant to be shared, provide `og:title`, `og:type`, `og:url` and `og:image`, plus `og:description` and `og:image:alt` where appropriate. Put the tags in the served HTML head. Use the actual public URL and a publicly reachable absolute HTTPS image URL. Select or create an image that still reads at preview size and crop. Check the served head, confirm the image response, and verify the resulting card in the intended sharing service when available. Keep the final URL and preview check pending if the project only has a local address. [Open Graph protocol](https://ogp.me/).
 
 ## Sources
 
